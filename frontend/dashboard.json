@@ -1,0 +1,316 @@
+{
+  "echarts": "echarts.json?v=3",
+  "format": {
+    "locale": "en-IN",
+    "decimals": 2
+  },
+  "metrics": {
+    "schemes": {
+      "label": "#Schemes",
+      "color": "#1e5aa8",
+      "icon": "diagram-3-fill"
+    },
+    "departments": {
+      "label": "#Min. & Dept",
+      "color": "#0e7490",
+      "icon": "building-fill"
+    },
+    "sectors": {
+      "label": "#Sectors",
+      "color": "#6d28d9",
+      "icon": "grid-fill"
+    },
+    "kpis": {
+      "label": "#KPIs",
+      "color": "#b45309",
+      "icon": "bar-chart-line-fill"
+    },
+    "granularityNational": {
+      "label": "National",
+      "color": "#f6c168"
+    },
+    "granularityState": {
+      "label": "State",
+      "color": "#cba5ba"
+    },
+    "granularityDistrict": {
+      "label": "District",
+      "color": "#8ba6c7"
+    },
+    "granularityBelowDistrict": {
+      "label": "Below District",
+      "color": "#f4aeb3"
+    },
+    "granularityOthers": {
+      "label": "Others",
+      "color": "#81bea4"
+    },
+    "granularityUnclassified": {
+      "label": "Unclassified",
+      "color": "#cbd5e1"
+    },
+    "periodicityDaily": {
+      "label": "Daily",
+      "color": "#eea760"
+    },
+    "periodicityWeekly": {
+      "label": "Weekly",
+      "color": "#8bb17c"
+    },
+    "periodicityMonthly": {
+      "label": "Monthly",
+      "color": "#7b9ac0"
+    },
+    "periodicityQuarterly": {
+      "label": "Quarterly",
+      "color": "#e5898b"
+    },
+    "periodicityHalfYearly": {
+      "label": "Half Yearly",
+      "color": "#edd57a"
+    },
+    "periodicityYearly": {
+      "label": "Yearly",
+      "color": "#94c5c5"
+    },
+    "periodicityUnclassified": {
+      "label": "Unclassified",
+      "color": "#cbd5e1"
+    }
+  },
+  "pages": [
+    {
+      "id": "page1",
+      "title": "Overview",
+      "columns": [1],
+      "filterUrl": "/data/query/filters",
+      "filters": [
+        {
+          "field": "periodicity",
+          "label": "Periodicity",
+          "multiple": true,
+          "icon": "calendar3",
+          "iconColor": "#0369a1"
+        },
+        {
+          "field": "granularity",
+          "label": "Select Scheme Granularity",
+          "multiple": true,
+          "icon": "layers-fill",
+          "iconColor": "#4f46e5"
+        },
+        {
+          "field": "sector",
+          "label": "Select Sector",
+          "multiple": true,
+          "icon": "grid-fill",
+          "iconColor": "#6d28d9"
+        },
+        {
+          "field": "department",
+          "label": "Select Department",
+          "parent": "sector",
+          "multiple": true,
+          "icon": "building-fill",
+          "iconColor": "#0e7490"
+        },
+        {
+          "field": "beneficiary",
+          "label": "Beneficiary KPI",
+          "multiple": false,
+          "icon": "people-fill",
+          "iconColor": "#047857"
+        },
+        {
+          "field": "critical",
+          "label": "Critical KPI",
+          "multiple": false,
+          "icon": "exclamation-diamond-fill",
+          "iconColor": "#b45309"
+        },
+        {
+          "field": "sectoral",
+          "label": "Sectoral KPI",
+          "multiple": false,
+          "icon": "pie-chart-fill",
+          "iconColor": "#9333ea"
+        },
+        {
+          "field": "target",
+          "label": "Target KPI",
+          "multiple": false,
+          "icon": "bullseye",
+          "iconColor": "#be123c"
+        },
+        {
+          "field": "state",
+          "label": "State / UT",
+          "multiple": true,
+          "icon": "geo-alt-fill",
+          "iconColor": "#1e5aa8"
+        }
+      ],
+      "panels": [
+        {
+          "id": "panel1",
+          "title": "Prayas Schemes & KPIs Overview",
+          "url": "/data/query/page1/panel1",
+          "columns": [1, 1],
+          "widgets": [
+            {
+              "id": "summary",
+              "dataset": "overview",
+              "colSpan": 2,
+              "cards": {
+                "metrics": ["schemes", "departments", "sectors", "kpis"]
+              }
+            },
+            {
+              "id": "sectorSchemes",
+              "title": "Sector-wise Scheme count",
+              "dataset": "sectors",
+              "chart": {
+                "preset": "sectorBar",
+                "type": "bar",
+                "axis": "sector",
+                "metrics": ["schemes"],
+                "sortBy": "schemes",
+                "sortOrder": "desc"
+              }
+            },
+            {
+              "id": "departmentSchemes",
+              "title": "Department-wise Scheme count (Top 15)",
+              "dataset": "departments",
+              "chart": {
+                "preset": "departmentBar",
+                "type": "bar",
+                "axis": "department",
+                "metrics": ["schemes"],
+                "sortBy": "schemes",
+                "sortOrder": "desc",
+                "limit": 15
+              }
+            }
+          ]
+        },
+        {
+          "id": "panel2",
+          "title": "Scheme Granularity & Periodicity Distribution",
+          "url": "/data/query/page1/panel2",
+          "columns": [1, 1],
+          "widgets": [
+            {
+              "id": "granularitySchemes",
+              "title": "Scheme Granularity-wise Scheme count",
+              "dataset": "granularity",
+              "chart": {
+                "preset": "donut",
+                "type": "donut",
+                "metrics": [
+                  "granularityNational",
+                  "granularityState",
+                  "granularityDistrict",
+                  "granularityBelowDistrict",
+                  "granularityOthers",
+                  "granularityUnclassified"
+                ]
+              }
+            },
+            {
+              "id": "periodicitySchemes",
+              "title": "Periodicity-wise Scheme count",
+              "dataset": "periodicity",
+              "chart": {
+                "preset": "donut",
+                "type": "donut",
+                "metrics": [
+                  "periodicityDaily",
+                  "periodicityWeekly",
+                  "periodicityMonthly",
+                  "periodicityQuarterly",
+                  "periodicityHalfYearly",
+                  "periodicityYearly",
+                  "periodicityUnclassified"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "panel3",
+          "url": "/data/query/page1/panel3",
+          "columns": [1],
+          "widgets": [
+            {
+              "id": "schemeKpis",
+              "title": "Scheme-wise KPIs count",
+              "dataset": "schemes",
+              "chart": {
+                "preset": "schemeKpiBar",
+                "type": "bar",
+                "axis": "scheme",
+                "metrics": ["kpis"],
+                "sortBy": "kpis",
+                "sortOrder": "desc",
+                "options": {
+                  "animation": false,
+                  "legend": { "show": false },
+                  "tooltip": { "trigger": "axis" },
+                  "color": [
+                    "#5b8ab8",
+                    "#f28e2b",
+                    "#e15759",
+                    "#76b7b2",
+                    "#59a14f",
+                    "#edc948",
+                    "#b07aa1",
+                    "#ff9da7",
+                    "#9c755f",
+                    "#86bcb6",
+                    "#8cd17d",
+                    "#a0cbe8"
+                  ],
+                  "grid": {
+                    "left": 12,
+                    "right": 14,
+                    "top": 34,
+                    "bottom": 10,
+                    "containLabel": true
+                  },
+                  "xAxis": {
+                    "axisLabel": {
+                      "rotate": 90,
+                      "hideOverlap": true,
+                      "width": 135,
+                      "overflow": "truncate",
+                      "fontSize": 10,
+                      "color": "#273f61"
+                    }
+                  }
+                },
+                "seriesOptions": {
+                  "colorBy": "data",
+                  "barMaxWidth": 16,
+                  "barCategoryGap": "30%",
+                  "label": {
+                    "show": true,
+                    "position": "top",
+                    "rotate": 90,
+                    "align": "left",
+                    "verticalAlign": "middle",
+                    "distance": 4,
+                    "fontSize": 9,
+                    "fontWeight": 600,
+                    "color": "#1f3450"
+                  },
+                  "labelLayout": { "hideOverlap": true }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

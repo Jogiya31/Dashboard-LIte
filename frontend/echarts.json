@@ -1,0 +1,203 @@
+{
+  "theme": {
+    "textStyle": {
+      "fontFamily": "system-ui, sans-serif",
+      "color": "#273f61"
+    },
+    "valueAxis": {
+      "splitLine": {
+        "lineStyle": {
+          "type": "solid",
+          "color": "#e5edf5"
+        }
+      }
+    }
+  },
+  "presets": {
+    "sectorBar": {
+      "options": {
+        "animation": false,
+        "legend": { "show": false },
+        "tooltip": { "trigger": "axis" },
+        "color": [
+          "#aedc96",
+          "#dcc2da",
+          "#b0d4eb",
+          "#f8c593",
+          "#7d9cbf",
+          "#b3998b",
+          "#f7b1b5"
+        ],
+        "grid": {
+          "left": 12,
+          "right": 16,
+          "top": 28,
+          "bottom": 12,
+          "containLabel": true
+        },
+        "xAxis": {
+          "axisLabel": {
+            "rotate": 25,
+            "interval": 0,
+            "width": 165,
+            "overflow": "truncate",
+            "color": "#273f61"
+          }
+        }
+      },
+      "seriesOptions": {
+        "colorBy": "data",
+        "barMaxWidth": 46,
+        "label": {
+          "show": true,
+          "position": "top",
+          "fontSize": 12,
+          "fontWeight": 600,
+          "color": "#1f3450"
+        },
+        "labelLayout": { "hideOverlap": true }
+      }
+    },
+    "departmentBar": {
+      "options": {
+        "animation": false,
+        "legend": { "show": false },
+        "tooltip": { "trigger": "axis" },
+        "color": [
+          "#7998bc",
+          "#aecce8",
+          "#f5a96b",
+          "#f7cb9c",
+          "#86ba7c",
+          "#c0b872",
+          "#ebd987",
+          "#82bbb8",
+          "#aacfcf",
+          "#e78d91"
+        ],
+        "grid": {
+          "left": 12,
+          "right": 16,
+          "top": 28,
+          "bottom": 12,
+          "containLabel": true
+        },
+        "xAxis": {
+          "axisLabel": {
+            "rotate": 40,
+            "interval": 0,
+            "width": 145,
+            "overflow": "truncate",
+            "color": "#273f61"
+          }
+        }
+      },
+      "seriesOptions": {
+        "colorBy": "data",
+        "barMaxWidth": 34,
+        "label": {
+          "show": true,
+          "position": "top",
+          "fontSize": 11,
+          "fontWeight": 600,
+          "color": "#1f3450"
+        },
+        "labelLayout": { "hideOverlap": true }
+      }
+    },
+    "donut": {
+      "options": {
+        "animation": false,
+        "legend": {
+          "show": true,
+          "bottom": 0,
+          "type": "scroll"
+        },
+        "tooltip": {
+          "trigger": "item",
+          "formatter": "{b}: {c} schemes ({d}%)"
+        }
+      },
+      "seriesOptions": {
+        "radius": ["40%", "66%"],
+        "center": ["50%", "44%"],
+        "stillShowZeroSum": false,
+        "avoidLabelOverlap": true,
+        "itemStyle": {
+          "borderColor": "#ffffff",
+          "borderWidth": 2
+        },
+        "label": {
+          "show": true,
+          "position": "outside",
+          "formatter": "{b}\n{c}",
+          "fontSize": 12,
+          "fontWeight": 600,
+          "lineHeight": 16,
+          "color": "#1f3450"
+        },
+        "labelLine": {
+          "show": true,
+          "length": 12,
+          "length2": 10
+        },
+        "labelLayout": { "hideOverlap": true }
+      }
+    },
+    "schemeKpiBar": {
+      "options": {
+        "animation": false,
+        "legend": { "show": false },
+        "tooltip": { "trigger": "axis" },
+        "color": [
+          "#5b8ab8",
+          "#f28e2b",
+          "#e15759",
+          "#76b7b2",
+          "#59a14f",
+          "#edc948",
+          "#b07aa1",
+          "#ff9da7",
+          "#9c755f",
+          "#86bcb6",
+          "#8cd17d",
+          "#a0cbe8"
+        ],
+        "grid": {
+          "left": 12,
+          "right": 14,
+          "top": 34,
+          "bottom": 10,
+          "containLabel": true
+        },
+        "xAxis": {
+          "axisLabel": {
+            "rotate": 90,
+            "hideOverlap": true,
+            "width": 135,
+            "overflow": "truncate",
+            "fontSize": 10,
+            "color": "#273f61"
+          }
+        }
+      },
+      "seriesOptions": {
+        "colorBy": "data",
+        "barMaxWidth": 16,
+        "barCategoryGap": "30%",
+        "label": {
+          "show": true,
+          "position": "top",
+          "rotate": 90,
+          "align": "left",
+          "verticalAlign": "middle",
+          "distance": 4,
+          "fontSize": 9,
+          "fontWeight": 600,
+          "color": "#1f3450"
+        },
+        "labelLayout": { "hideOverlap": true }
+      }
+    }
+  }
+}

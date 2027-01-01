@@ -1,0 +1,146 @@
+body {
+  margin: 0;
+  background: #f3f7fc;
+  color: #193353;
+  font: 14px system-ui, sans-serif;
+}
+
+.wrap {
+  max-width: 1680px;
+  margin: auto;
+  padding-inline: clamp(12px, 2vw, 36px);
+}
+
+.site-header {
+  background: linear-gradient(110deg, #102f57, #1e5aa8);
+  color: #ffffff;
+  border-bottom: 4px solid #0e7490;
+}
+
+.site-header .wrap,
+.site-footer {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+  padding-block: 14px;
+}
+
+.site-header strong {
+  font-size: 22px;
+  letter-spacing: 0.02em;
+}
+
+.site-header h1 {
+  margin: 0;
+  padding-left: 16px;
+  border-left: 1px solid #7aa6dc;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.site-header span {
+  margin-left: auto;
+  color: #dbeafe;
+  font-size: 13px;
+}
+
+.site-footer {
+  justify-content: space-between;
+  color: #4b637f;
+  font-size: 12px;
+}
+
+.site-footer a {
+  color: #1e5aa8;
+}
+
+vias-dashboard {
+  --vias-accent: #1e5aa8;
+  --vias-background: #f3f7fc;
+  --vias-gap: clamp(10px, 1vw, 18px);
+  --vias-radius: 10px;
+}
+
+vias-dashboard::part(dashboard) {
+  padding: 12px 0 4px;
+}
+
+vias-dashboard::part(filter-granularity) {
+  min-width: min(100%, 245px);
+}
+
+vias-dashboard::part(filter-beneficiary),
+vias-dashboard::part(filter-critical),
+vias-dashboard::part(filter-sectoral),
+vias-dashboard::part(filter-target) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+vias-dashboard::part(filter-control) {
+  min-height: 40px;
+}
+
+vias-dashboard::part(panel-header) {
+  background: var(--vias-accent);
+  color: #ffffff;
+  border-radius: 9px 9px 0 0;
+  margin: calc(-1 * var(--vias-gap)) calc(-1 * var(--vias-gap)) var(--vias-gap);
+}
+
+vias-dashboard::part(panel-title) {
+  flex: 1;
+  padding: 10px 14px;
+  text-align: center;
+  font-size: 16px;
+}
+
+vias-dashboard::part(widget-title) {
+  margin: 0 0 8px;
+  padding: 7px 12px;
+  border-radius: 6px;
+  background: #dcebf3;
+  color: #193353;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+vias-dashboard::part(cards) {
+  margin: 0 0 4px;
+  gap: var(--vias-gap);
+}
+
+vias-dashboard::part(card) {
+  flex-basis: 140px;
+  min-height: clamp(104px, 7.5vw, 130px);
+}
+
+vias-dashboard::part(card-value) {
+  font-size: clamp(22px, 1.8vw, 30px);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+vias-dashboard::part(chart) {
+  height: clamp(310px, 24vw, 420px);
+}
+
+@media print {
+  .site-header,
+  .site-footer {
+    display: none;
+  }
+
+  vias-dashboard::part(panel-header) {
+    background: #ffffff;
+    color: #142d51;
+  }
+
+  vias-dashboard::part(chart) {
+    height: 240px;
+  }
+}
