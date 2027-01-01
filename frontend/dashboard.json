@@ -25,6 +25,36 @@
       "color": "#b45309",
       "icon": "bar-chart-line-fill"
     },
+    "criticalKpis": {
+      "label": "#Critical KPIs",
+      "color": "#f59a00",
+      "icon": "exclamation-diamond-fill"
+    },
+    "targetKpis": {
+      "label": "#Target KPIs",
+      "color": "#d53b90",
+      "icon": "bullseye"
+    },
+    "sectoralKpis": {
+      "label": "#Sectoral KPIs",
+      "color": "#2c69b3",
+      "icon": "pie-chart-fill"
+    },
+    "beneficiaryKpis": {
+      "label": "Beneficiary KPIs",
+      "color": "#f56670",
+      "icon": "people-fill"
+    },
+    "genderCategory": {
+      "label": "#Gender Classification KPIs",
+      "color": "#34b57e",
+      "icon": "gender"
+    },
+    "socialCategory": {
+      "label": "#Social Classification KPIs",
+      "color": "#78aceb",
+      "icon": "social"
+    },
     "granularityNational": {
       "label": "National",
       "color": "#f6c168"
@@ -83,88 +113,99 @@
       "id": "page1",
       "title": "Overview",
       "columns": [1],
-      "filterUrl": "/data/query/filters",
+      "filterUrl": "http://localhost:5000/api/filters",
       "filters": [
         {
-          "field": "periodicity",
+          "field": "periodicities",
           "label": "Periodicity",
-          "multiple": true,
+          "multiple": false,
           "icon": "calendar3",
           "iconColor": "#0369a1"
         },
         {
-          "field": "granularity",
+          "field": "granularities",
           "label": "Select Scheme Granularity",
-          "multiple": true,
+          "multiple": false,
           "icon": "layers-fill",
           "iconColor": "#4f46e5"
         },
         {
-          "field": "sector",
+          "field": "sectors",
           "label": "Select Sector",
-          "multiple": true,
+          "multiple": false,
           "icon": "grid-fill",
           "iconColor": "#6d28d9"
         },
         {
-          "field": "department",
+          "field": "departments",
           "label": "Select Department",
-          "parent": "sector",
-          "multiple": true,
+          "parent": "sectors",
+          "multiple": false,
           "icon": "building-fill",
           "iconColor": "#0e7490"
         },
         {
-          "field": "beneficiary",
+          "field": "beneficiaryKPIs",
           "label": "Beneficiary KPI",
           "multiple": false,
           "icon": "people-fill",
           "iconColor": "#047857"
         },
         {
-          "field": "critical",
+          "field": "criticalKPIs",
           "label": "Critical KPI",
           "multiple": false,
           "icon": "exclamation-diamond-fill",
           "iconColor": "#b45309"
         },
         {
-          "field": "sectoral",
+          "field": "sectoralKPIs",
           "label": "Sectoral KPI",
           "multiple": false,
           "icon": "pie-chart-fill",
           "iconColor": "#9333ea"
         },
         {
-          "field": "target",
+          "field": "targetKPIs",
           "label": "Target KPI",
           "multiple": false,
           "icon": "bullseye",
           "iconColor": "#be123c"
-        },
-        {
-          "field": "state",
-          "label": "State / UT",
-          "multiple": true,
-          "icon": "geo-alt-fill",
-          "iconColor": "#1e5aa8"
         }
       ],
       "panels": [
         {
-          "id": "panel1",
-          "title": "Prayas Schemes & KPIs Overview",
-          "url": "/data/query/page1/panel1",
-          "columns": [1, 1],
+          "id": "cards",
+          "title": "",
+          "url": "http://localhost:5000/api/overview/counts",
+          "columns": [1],
           "widgets": [
             {
               "id": "summary",
               "dataset": "overview",
-              "colSpan": 2,
               "cards": {
-                "metrics": ["schemes", "departments", "sectors", "kpis"]
+                "metrics": [
+                  "schemes",
+                  "departments",
+                  "sectors",
+                  "kpis",
+                  "criticalKpis",
+                  "targetKpis",
+                  "sectoralKpis",
+                  "beneficiaryKpis",
+                  "genderCategory",
+                  "socialCategory"
+                ]
               }
-            },
+            }
+          ]
+        },
+        {
+          "id": "panel1",
+          "title": "",
+          "url": "http://localhost:5000/api/overview/panel1",
+          "columns": [1, 1],
+          "widgets": [
             {
               "id": "sectorSchemes",
               "title": "Sector-wise Scheme count",
@@ -180,7 +221,7 @@
             },
             {
               "id": "departmentSchemes",
-              "title": "Department-wise Scheme count (Top 15)",
+              "title": "Department-wise Scheme count",
               "dataset": "departments",
               "chart": {
                 "preset": "departmentBar",
@@ -196,8 +237,8 @@
         },
         {
           "id": "panel2",
-          "title": "Scheme Granularity & Periodicity Distribution",
-          "url": "/data/query/page1/panel2",
+          "title": "",
+          "url": "http://localhost:5000/api/overview/panel2",
           "columns": [1, 1],
           "widgets": [
             {
@@ -239,12 +280,13 @@
         },
         {
           "id": "panel3",
-          "url": "/data/query/page1/panel3",
+          "title": "Scheme-wise KPIs count",
+          "url": "http://localhost:5000/api/overview/panel3",
           "columns": [1],
           "widgets": [
             {
               "id": "schemeKpis",
-              "title": "Scheme-wise KPIs count",
+              "title": "",
               "dataset": "schemes",
               "chart": {
                 "preset": "schemeKpiBar",
@@ -306,6 +348,130 @@
                   },
                   "labelLayout": { "hideOverlap": true }
                 }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "page2",
+      "title": "National",
+      "columns": [1],
+      "filterUrl": "http://localhost:5000/api/filters",
+      "filters": [
+        {
+          "field": "periodicities",
+          "label": "Periodicity",
+          "multiple": false,
+          "icon": "calendar3",
+          "iconColor": "#0369a1"
+        },
+        {
+          "field": "beneficiaryKPIs",
+          "label": "Beneficiary KPI",
+          "multiple": false,
+          "icon": "people-fill",
+          "iconColor": "#047857"
+        },
+        {
+          "field": "criticalKPIs",
+          "label": "Critical KPI",
+          "multiple": false,
+          "icon": "exclamation-diamond-fill",
+          "iconColor": "#b45309"
+        },
+        {
+          "field": "sectoralKPIs",
+          "label": "Sectoral KPI",
+          "multiple": false,
+          "icon": "pie-chart-fill",
+          "iconColor": "#9333ea"
+        },
+        {
+          "field": "targetKPIs",
+          "label": "Target KPI",
+          "multiple": false,
+          "icon": "bullseye",
+          "iconColor": "#be123c"
+        },
+        {
+          "field": "schemes",
+          "label": "Schemes",
+          "multiple": false,
+          "icon": "layers-fill",
+          "iconColor": "#4f46e5"
+        }
+      ],
+      "panels": [
+        {
+          "id": "cards",
+          "title": "",
+          "url": "http://localhost:5000/api/overview/counts",
+          "columns": [1],
+          "widgets": [
+            {
+              "id": "summary",
+              "dataset": "overview",
+              "cards": {
+                "metrics": [
+                  "kpis",
+                  "beneficiaryKpis",
+                  "criticalKpis",
+                  "sectoralKpis",
+                  "targetKpis",
+                  "genderCategory",
+                  "socialCategory"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "panel1",
+          "title": "",
+          "url": "http://localhost:5000/api/overview/panel1",
+          "columns": [1, 1, 1],
+          "widgets": [
+            {
+              "id": "sectorSchemes",
+              "title": "Numerical KPIs",
+              "dataset": "sectors",
+              "chart": {
+                "preset": "sectorBar",
+                "type": "bar",
+                "axis": "sector",
+                "metrics": ["schemes"],
+                "sortBy": "schemes",
+                "sortOrder": "desc"
+              }
+            },
+            {
+              "id": "departmentSchemes",
+              "title": "Current KPIs",
+              "dataset": "departments",
+              "chart": {
+                "preset": "departmentBar",
+                "type": "bar",
+                "axis": "department",
+                "metrics": ["schemes"],
+                "sortBy": "schemes",
+                "sortOrder": "desc",
+                "limit": 15
+              }
+            },
+            {
+              "id": "departmentSchemes",
+              "title": "Percent KPIs",
+              "dataset": "departments",
+              "chart": {
+                "preset": "departmentBar",
+                "type": "bar",
+                "axis": "department",
+                "metrics": ["schemes"],
+                "sortBy": "schemes",
+                "sortOrder": "desc",
+                "limit": 15
               }
             }
           ]
